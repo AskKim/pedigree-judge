@@ -20,7 +20,7 @@ export interface PluginPackageManifest {
 
 export const PLUGIN_MANIFEST: PluginPackageManifest = Object.freeze({
   packageName: '@askkim/pedigree-judge',
-  version: '0.1.0-alpha.1',
+  version: '0.1.0-alpha.2',
   moduleId: 'judge',
   kind: 'route-cluster',
   title: 'Judge Notebook Plugin',
