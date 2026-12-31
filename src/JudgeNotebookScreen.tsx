@@ -7,8 +7,7 @@
  */
 import { ArrowLeft, CheckCircle2, Gavel } from 'lucide-react';
 import { buildJudgeCsvFileName, exportJudgeAssignmentsCsv, exportJudgeExpensesCsv } from './judgeNotebook';
-import { WorkspaceSettings, JudgeAssignment, JudgeClubContact, JudgeExpense } from '@askkim/pedigree-host/domain/models';
-import type { JudgeAssignment, JudgeClubContact, JudgeExpense, MileageLog, SpeciesProfile } from '@askkim/pedigree-host/domain/models';
+import { WorkspaceSettings, JudgeAssignment, JudgeClubContact, JudgeExpense, type MileageLog, type SpeciesProfile } from '@askkim/pedigree-host/domain/models';
 type ActiveSpeciesData = { speciesProfile: SpeciesProfile; judgeClubs: JudgeClubContact[]; judgeAssignments: JudgeAssignment[]; judgeExpenses: JudgeExpense[]; mileageLogs: MileageLog[]; };
 import { usePedigreeHostUi } from '@askkim/pedigree-host/ui';
 import { JudgeHeader } from './judge/JudgeHeader';

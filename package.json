@@ -1,6 +1,6 @@
 {
   "name": "@askkim/pedigree-judge",
-  "version": "0.1.0-alpha.3",
+  "version": "0.1.0-alpha.4",
   "private": false,
   "description": "Self-contained Judge Notebook (assignments, bids, contracts, clubs, expenses, and mileage) plugin for The Free Pedigree Project.",
   "license": "AGPL-3.0-or-later",
