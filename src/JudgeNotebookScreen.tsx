@@ -23,7 +23,7 @@ import { JudgeNotebookDisabledGate } from './judgeNotebook/JudgeNotebookDisabled
 interface JudgeNotebookScreenProps {
   activeData: ActiveSpeciesData;
   settings: WorkspaceSettings;
-  onBackToHub: () => void;
+  onBackToHub?: () => void;
   onUpdateSettings: (
     patch: Partial<WorkspaceSettings>,
     options?: { silent?: boolean }

@@ -12,18 +12,20 @@ export function JudgeNotebookDisabledGate({
   speciesProfile, onBackToHub, enableBusy, onEnableNotebook,
 }: {
   speciesProfile: { name: string };
-  onBackToHub: () => void;
+  onBackToHub?: () => void;
   enableBusy: boolean;
   onEnableNotebook: () => void;
 }) {
     return (
       <div className="space-y-6">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <button type="button" onClick={onBackToHub} className="min-h-[40px] px-3.5 py-2 rounded-xl border border-[var(--workspace-border)] bg-[var(--workspace-surface)] hover:bg-[var(--workspace-subtle)] text-xs font-medium inline-flex items-center gap-2" >
-            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-            <span>Back to {speciesProfile.name} Hub</span>
-          </button>
-        </div>
+        {onBackToHub && (
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <button type="button" onClick={onBackToHub} className="min-h-[40px] px-3.5 py-2 rounded-xl border border-[var(--workspace-border)] bg-[var(--workspace-surface)] hover:bg-[var(--workspace-subtle)] text-xs font-medium inline-flex items-center gap-2" >
+              <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+              <span>Back to {speciesProfile.name} Hub</span>
+            </button>
+          </div>
+        )}
         <section className="max-w-2xl mx-auto bg-[var(--workspace-surface)] border border-[var(--workspace-border)] rounded-2xl p-6 sm:p-8 space-y-5">
           <div className="flex items-start gap-3">
             <div className="w-11 h-11 rounded-xl bg-[var(--workspace-sage-tint)] border border-[var(--workspace-sage)]/40 text-[var(--workspace-sage)] flex items-center justify-center shrink-0">
@@ -71,9 +73,11 @@ export function JudgeNotebookDisabledGate({
               <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
               <span>Enable The Judge&apos;s Notebook</span>
             </button>
-            <button type="button" onClick={onBackToHub} className="min-h-[44px] px-4 py-2.5 rounded-xl border border-[var(--workspace-border)] hover:bg-[var(--workspace-subtle)] text-xs font-medium" >
-              Not Right Now
-            </button>
+            {onBackToHub && (
+              <button type="button" onClick={onBackToHub} className="min-h-[44px] px-4 py-2.5 rounded-xl border border-[var(--workspace-border)] hover:bg-[var(--workspace-subtle)] text-xs font-medium" >
+                Not Right Now
+              </button>
+            )}
           </div>
         </section>
       </div>

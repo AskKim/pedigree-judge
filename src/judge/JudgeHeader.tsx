@@ -37,7 +37,7 @@ interface JudgeHeaderProps {
   judgeAssignments: JudgeAssignment[];
   judgeClubs: JudgeClubContact[];
   judgeExpenses: JudgeExpense[];
-  onBackToHub: () => void;
+  onBackToHub?: () => void;
   speciesProfile: SpeciesProfile;
 }
 
@@ -70,14 +70,16 @@ export function JudgeHeader({
 <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
   <div className="space-y-1">
     <div className="flex flex-wrap items-center gap-2">
-      <button
-        type="button"
-        onClick={onBackToHub}
-        className="min-h-[38px] px-3 py-1.5 rounded-xl border border-[var(--workspace-border)] bg-[var(--workspace-surface)] hover:bg-[var(--workspace-subtle)] text-xs font-medium inline-flex items-center gap-1.5"
-      >
-        <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
-        <span>{speciesProfile.name} Hub</span>
-      </button>
+      {onBackToHub && (
+        <button
+          type="button"
+          onClick={onBackToHub}
+          className="min-h-[38px] px-3 py-1.5 rounded-xl border border-[var(--workspace-border)] bg-[var(--workspace-surface)] hover:bg-[var(--workspace-subtle)] text-xs font-medium inline-flex items-center gap-1.5"
+        >
+          <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+          <span>{speciesProfile.name} Hub</span>
+        </button>
+      )}
       <span className="text-xs text-[var(--workspace-muted)]">· Optional Show Judge Module</span>
     </div>
     <h1
